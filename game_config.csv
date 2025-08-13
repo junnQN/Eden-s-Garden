@@ -1,0 +1,44 @@
+parameter,value
+# Starting resources
+starting_gold,100
+starting_plots,3
+starting_tomato_seeds,10
+starting_blueberry_seeds,10
+starting_strawberry_seeds,0
+starting_cows,2
+starting_workers,1
+starting_equipment_level,1
+
+# Crop parameters
+tomato_grow_time_minutes,10
+tomato_lifetime_yield,40
+tomato_sell_price,5
+tomato_seed_cost,30
+
+blueberry_grow_time_minutes,15
+blueberry_lifetime_yield,40
+blueberry_sell_price,8
+blueberry_seed_cost,50
+
+strawberry_grow_time_minutes,5
+strawberry_lifetime_yield,20
+strawberry_sell_price,3
+strawberry_bundle_cost,400
+strawberry_bundle_size,10
+
+# Cow parameters
+cow_milk_time_minutes,30
+cow_lifetime_yield,100
+milk_sell_price,15
+cow_cost,100
+
+# Worker and upgrade costs
+worker_cost,500
+worker_action_time_minutes,2
+equipment_upgrade_cost,500
+equipment_productivity_boost,0.1
+plot_cost,500
+
+# Game parameters
+spoil_time_minutes,60
+winning_gold,1000000
