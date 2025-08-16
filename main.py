@@ -70,14 +70,14 @@ class GameUI:
         print("\n📦 INVENTORY")
         print("-" * 40)
         print(f"🍅 Tomato Seeds: {self.farm.seeds['tomato']}")
-        print(f"🫐 Blueberry Seeds: {self.farm.seeds['blueberry']}")
+        print(f"🍇 Blueberry Seeds: {self.farm.seeds['blueberry']}")
         print(f"🍓 Strawberry Seeds: {self.farm.seeds['strawberry']}")
         print(f"🐄 Available Cows: {self.farm.cows_available}")
         
         print("\n🏪 HARVESTED GOODS")
         print("-" * 40)
         print(f"🍅 Tomatoes: {self.farm.harvested['tomato']}")
-        print(f"🫐 Blueberries: {self.farm.harvested['blueberry']}")
+        print(f"🍇 Blueberries: {self.farm.harvested['blueberry']}")
         print(f"🍓 Strawberries: {self.farm.harvested['strawberry']}")
         print(f"🥛 Milk (gallons): {self.farm.harvested['milk']}")
     
@@ -103,7 +103,7 @@ class GameUI:
                 if plot.crop_type == 'tomato':
                     icon = "🍅"
                 elif plot.crop_type == 'blueberry':
-                    icon = "🫐"
+                    icon = "🍇"
                 elif plot.crop_type == 'strawberry':
                     icon = "🍓"
                 elif plot.crop_type == 'cow':
@@ -160,6 +160,7 @@ class GameUI:
         print("  [1] Plant Tomatoes       [2] Plant Blueberries")
         print("  [3] Plant Strawberries   [4] Place Cow")
         print("  [5] Harvest Plot         [6] Harvest All")
+        print("  [21] Clear Dead Plot")
         
         print("\nSELLING:")
         print("  [7] Sell Tomatoes        [8] Sell Blueberries")
@@ -191,7 +192,7 @@ class GameUI:
         print("\n🌱 CROPS:")
         print(f"  🍅 Tomatoes: Grow every {self.config.get('tomato_grow_time_minutes')} min, " +
               f"yield {self.config.get('tomato_lifetime_yield')}, sell for {self.config.get('tomato_sell_price')} gold")
-        print(f"  🫐 Blueberries: Grow every {self.config.get('blueberry_grow_time_minutes')} min, " +
+        print(f"  🍇 Blueberries: Grow every {self.config.get('blueberry_grow_time_minutes')} min, " +
               f"yield {self.config.get('blueberry_lifetime_yield')}, sell for {self.config.get('blueberry_sell_price')} gold")
         print(f"  🍓 Strawberries: Grow every {self.config.get('strawberry_grow_time_minutes')} min, " +
               f"yield {self.config.get('strawberry_lifetime_yield')}, sell for {self.config.get('strawberry_sell_price')} gold")
@@ -446,6 +447,15 @@ class GameUI:
         
         elif choice_num == 20:  # Help
             self.display_help()
+        
+        elif choice_num == 21:  # Clear Dead Plot
+            plot_id = self.get_plot_choice("clearing dead plot")
+            if plot_id >= 0:
+                if self.farm.clear_dead_plot(plot_id):
+                    print("\n✅ Dead plot cleared! You can now replant.")
+                else:
+                    print("\n❌ Cannot clear this plot! (Plot must be dead)")
+                time.sleep(1)
         
         elif choice_num == 0:  # Exit
             self.running = False

@@ -154,6 +154,19 @@ class Plot:
         self.ready_to_harvest = 0
         return harvested
     
+    def clear(self):
+        """Clear a dead plot, making it empty and ready for replanting"""
+        if self.is_dead:
+            self.crop_type = None
+            self.plant_time = None
+            self.last_harvest_time = None
+            self.total_harvested = 0
+            self.ready_to_harvest = 0
+            self.is_dead = False
+            self.death_time = None
+            return True
+        return False
+    
     def get_time_to_next_harvest(self, current_time: datetime, config: ConfigManager) -> Optional[timedelta]:
         """Get time remaining until next harvest"""
         if self.crop_type is None or self.is_dead:
@@ -414,6 +427,14 @@ class Farm:
             self.harvested['milk'] += harvested
         
         return harvested
+    
+    def clear_dead_plot(self, plot_id: int) -> bool:
+        """Clear a dead plot to make it available for replanting"""
+        if plot_id >= len(self.plots):
+            return False
+        
+        plot = self.plots[plot_id]
+        return plot.clear()
     
     def sell_produce(self, produce_type: str, amount: int) -> int:
         """Sell harvested produce"""
